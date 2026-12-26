@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slipgrid: tic-tac-toe on a moving board</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Slipgrid</h1>
+    <p class="sub">Tic-tac-toe where the board slides every third move.</p>
+    <div class="row">
+      <label>Opponent
+        <select id="mode"><option value="cpu">Computer</option><option value="two">Friend</option></select>
+      </label>
+      <button id="new">New round</button>
+    </div>
+    <p id="status" aria-live="polite"></p>
+    <p id="forecast"></p>
+    <div id="board" aria-label="Game board"></div>
+    <button id="anchor"></button>
+    <p id="score"></p>
+    <details>
+      <summary>How to play</summary>
+      <p>Get three in a row. After every third move, the marked row or column slides one step, and the end mark wraps around. Check the forecast and plan ahead.</p>
+      <p>Each player can use one anchor per round to cancel the coming slide. Anchoring does not use up your turn. If a slide completes lines for both players, the round is a draw.</p>
+    </details>
+  </main>
+  <script src="logic.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
