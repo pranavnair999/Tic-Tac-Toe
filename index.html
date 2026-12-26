@@ -3,28 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Slipgrid: tic-tac-toe on a moving board.">
   <title>Slipgrid: tic-tac-toe on a moving board</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <h1>Slipgrid</h1>
-    <p class="sub">Tic-tac-toe where the board slides every third move.</p>
-    <div class="row">
+    <header>
+      <h1>Slipgrid</h1>
+      <p>Tic-tac-toe on a moving board</p>
+    </header>
+    <div class="settings">
       <label>Opponent
         <select id="mode"><option value="cpu">Computer</option><option value="two">Friend</option></select>
       </label>
-      <button id="new">New round</button>
+      <label>Board
+        <select id="kind"><option value="slide">Sliding</option><option value="still">Still (classic)</option></select>
+      </label>
     </div>
+    <dl class="score">
+      <div class="X"><dt>X</dt><dd id="scoreX">0</dd></div>
+      <div><dt>Draws</dt><dd id="scoreD">0</dd></div>
+      <div class="O"><dt>O</dt><dd id="scoreO">0</dd></div>
+    </dl>
     <p id="status" aria-live="polite"></p>
     <p id="forecast"></p>
-    <div id="board" aria-label="Game board"></div>
-    <button id="anchor"></button>
-    <p id="score"></p>
+    <div id="board" role="group" aria-label="Game board"></div>
+    <div class="actions">
+      <button id="anchor"></button>
+      <button id="new" class="primary">New round</button>
+    </div>
     <details>
       <summary>How to play</summary>
-      <p>Get three in a row. After every third move, the marked row or column slides one step, and the end mark wraps around. Check the forecast and plan ahead.</p>
-      <p>Each player can use one anchor per round to cancel the coming slide. Anchoring does not use up your turn. If a slide completes lines for both players, the round is a draw.</p>
+      <p>Get three in a row. On a sliding board, the marked row or column moves one step after every third move, and the end mark wraps around.</p>
+      <p>Each player has one anchor per round to cancel the coming slide, and still takes their turn. If a slide completes lines for both players, the round is a draw.</p>
     </details>
   </main>
   <script src="logic.js"></script>
