@@ -31,7 +31,7 @@ function play(state, cell) {
   let { shift, anchored } = state;
   let finalBoard = board, slid = null;
 
-  if (!result.players.length && moves % 3 === 0) {
+  if (!result.players.length && moves % 3 === 0 && !state.still) {
     if (!anchored) {
       finalBoard = applyShift(board, shift);
       slid = shift;
